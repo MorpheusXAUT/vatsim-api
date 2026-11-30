@@ -29,11 +29,11 @@ include = [
 ]
 
 [features]
-default = ["chrono", "serde"]
-chrono = ["dep:chrono"]
+default = ["jiff", "serde"]
+jiff = ["dep:jiff"]
 client = ["serde", "dep:reqwest", "dep:serde_json", "dep:tokio"]
 mock = [
-    "chrono",
+    "jiff",
     "serde",
     "dep:axum",
     "dep:serde_json",
@@ -50,7 +50,7 @@ mock-bin = [
     "tokio/macros",
     "tokio/signal",
 ]
-serde = ["chrono?/serde", "dep:serde"]
+serde = ["dep:serde", "jiff?/serde"]
 tracing = ["axum?/tracing", "tower-http?/trace", "dep:tracing"]
 
 [[bin]]
@@ -61,8 +61,10 @@ required-features = ["mock-bin"]
 thiserror = "2"
 
 axum = { version = "0.8", optional = true }
-chrono = { version = "0.4", optional = true }
 clap = { version = "4", features = ["derive", "env"], optional = true }
+jiff = { version = "1", default-features = false, features = [
+    "std",
+], optional = true }
 reqwest = { version = "0.13", features = ["json", "query"], optional = true }
 serde = { version = "1", features = ["derive"], optional = true }
 serde_json = { version = "1", optional = true }

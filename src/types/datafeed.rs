@@ -9,8 +9,8 @@ use crate::types::{CertificateId, ControllerRating, Facility, MilitaryRating, Pi
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Serialize};
 
-#[cfg(feature = "chrono")]
-use chrono::{DateTime, Utc};
+#[cfg(feature = "jiff")]
+use jiff::Timestamp;
 
 /// Top-level response from the [VATSIM data feed](https://vatsim.dev/api/data-api/get-network-data).
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -45,10 +45,10 @@ pub struct GeneralInfo {
     /// Data feed schema version, currently always 3.
     pub version: u32,
     /// When the data feed was last generated
-    #[cfg(feature = "chrono")]
-    pub update_timestamp: DateTime<Utc>,
+    #[cfg(feature = "jiff")]
+    pub update_timestamp: Timestamp,
     /// When the data feed was last generated
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     pub update_timestamp: String,
     /// Total clients (pilots + controllers + ATIS) connected
     pub connected_clients: u32,
@@ -91,16 +91,16 @@ pub struct Pilot {
     /// Filed flight plan, if present
     pub flight_plan: Option<FlightPlan>,
     /// When the pilot connected to the network.
-    #[cfg(feature = "chrono")]
-    pub logon_time: DateTime<Utc>,
+    #[cfg(feature = "jiff")]
+    pub logon_time: Timestamp,
     /// When the pilot connected to the network.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     pub logon_time: String,
     /// When this entry was last refreshed.
-    #[cfg(feature = "chrono")]
-    pub last_updated: DateTime<Utc>,
+    #[cfg(feature = "jiff")]
+    pub last_updated: Timestamp,
     /// When this entry was last refreshed.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     pub last_updated: String,
 }
 
@@ -127,16 +127,16 @@ pub struct Controller {
     /// ATIS/controller info lines, if any
     pub text_atis: Option<Vec<String>>,
     /// When this entry was last refreshed.
-    #[cfg(feature = "chrono")]
-    pub last_updated: DateTime<Utc>,
+    #[cfg(feature = "jiff")]
+    pub last_updated: Timestamp,
     /// When this entry was last refreshed.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     pub last_updated: String,
     /// When the controller connected to the network.
-    #[cfg(feature = "chrono")]
-    pub logon_time: DateTime<Utc>,
+    #[cfg(feature = "jiff")]
+    pub logon_time: Timestamp,
     /// When the controller connected to the network.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     pub logon_time: String,
 }
 
@@ -165,16 +165,16 @@ pub struct Atis {
     /// The ATIS text, split into lines.
     pub text_atis: Option<Vec<String>>,
     /// When this entry was last refreshed.
-    #[cfg(feature = "chrono")]
-    pub last_updated: DateTime<Utc>,
+    #[cfg(feature = "jiff")]
+    pub last_updated: Timestamp,
     /// When this entry was last refreshed.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     pub last_updated: String,
     /// When the ATIS connected to the network.
-    #[cfg(feature = "chrono")]
-    pub logon_time: DateTime<Utc>,
+    #[cfg(feature = "jiff")]
+    pub logon_time: Timestamp,
     /// When the ATIS connected to the network.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     pub logon_time: String,
 }
 
@@ -209,10 +209,10 @@ pub struct Prefile {
     /// The filed flight plan.
     pub flight_plan: FlightPlan,
     /// When this entry was last refreshed.
-    #[cfg(feature = "chrono")]
-    pub last_updated: DateTime<Utc>,
+    #[cfg(feature = "jiff")]
+    pub last_updated: Timestamp,
     /// When this entry was last refreshed.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     pub last_updated: String,
 }
 

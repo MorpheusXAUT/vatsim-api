@@ -32,7 +32,7 @@
 //! | Feature | Default | Description |
 //! |---------|---------|-------------|
 //! | `serde` | **yes** | `Serialize`/`Deserialize` derives on all types. |
-//! | `chrono` | **yes** | Timestamps use `chrono::DateTime<Utc>` instead of raw strings. |
+//! | `jiff` | **yes** | Timestamps use `jiff::Timestamp` instead of raw strings. |
 //! | `client` | no | Enables [`VatsimClient`], an async HTTP client for the VATSIM APIs. |
 //! | `mock` | no | Enables the [`mock`] server, for integration testing without touching the live network. |
 //! | `mock-bin` | no | Builds `vatsim-mock`, a standalone binary of the mock server. |
@@ -121,9 +121,9 @@
 //!
 //! # Public dependencies
 //!
-//! `chrono`, `serde`, `tokio` and `reqwest` appear in this crate's public API,
-//! so a major version bump of any of them is a breaking change here. `chrono`
-//! and `reqwest` are re-exported ([`chrono`], [`reqwest`]) so that consumers can
+//! `jiff`, `serde`, `tokio` and `reqwest` appear in this crate's public API,
+//! so a major version bump of any of them is a breaking change here. `jiff`
+//! and `reqwest` are re-exported ([`jiff`], [`reqwest`]) so that consumers can
 //! depend on exactly the versions this crate was built against.
 
 #![warn(clippy::pedantic, missing_docs)]
@@ -150,9 +150,9 @@ pub mod client;
 #[cfg_attr(docsrs, doc(cfg(feature = "mock")))]
 pub mod mock;
 
-#[cfg(feature = "chrono")]
-#[cfg_attr(docsrs, doc(cfg(feature = "chrono")))]
-pub use chrono;
+#[cfg(feature = "jiff")]
+#[cfg_attr(docsrs, doc(cfg(feature = "jiff")))]
+pub use jiff;
 
 #[cfg(feature = "client")]
 #[cfg_attr(docsrs, doc(cfg(feature = "client")))]

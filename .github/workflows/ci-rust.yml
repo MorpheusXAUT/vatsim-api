@@ -81,7 +81,7 @@ jobs:
         if: matrix.rust == 'stable'
         run: cargo clippy --locked --all-targets --all-features -- -D warnings
 
-      # The types layer has to build with serde and chrono switched off, and
+      # The types layer has to build with serde and jiff switched off, and
       # the timestamp fields change type when it does.
       - name: Clippy (no default features)
         if: matrix.rust == 'stable'
@@ -147,7 +147,7 @@ jobs:
         run: cargo install --locked cargo-hack
 
       # Catches combinations the two clippy legs miss, such as `client` without
-      # `chrono`, where the timestamp fields change type underneath the client.
+      # `jiff`, where the timestamp fields change type underneath the client.
       - name: Check feature powerset
         run: cargo hack check --locked --feature-powerset --depth 2
 

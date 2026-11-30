@@ -35,7 +35,7 @@ wildcards = "deny"
 # dependency tree means two incompatible types with the same name. Keep them
 # single-version here so the problem surfaces before a consumer hits it.
 [[bans.deny]]
-name = "chrono"
+name = "jiff"
 wrappers = []
 deny-multiple-versions = true
 

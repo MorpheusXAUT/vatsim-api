@@ -129,7 +129,7 @@ impl MockState {
 
         GeneralInfo {
             version: 3,
-            update_timestamp: chrono::Utc::now(),
+            update_timestamp: jiff::Timestamp::now(),
             connected_clients,
             unique_users: cids.len() as u32,
         }

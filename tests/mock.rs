@@ -29,8 +29,8 @@ fn test_pilot(cid: u32, callsign: &str) -> Pilot {
         qnh_i_hg: 29.92,
         qnh_mb: 1013,
         flight_plan: None,
-        logon_time: chrono::Utc::now(),
-        last_updated: chrono::Utc::now(),
+        logon_time: jiff::Timestamp::now(),
+        last_updated: jiff::Timestamp::now(),
     }
 }
 
@@ -45,8 +45,8 @@ fn test_controller(cid: u32, callsign: &str) -> Controller {
         server: "EUROPE-C1".to_owned(),
         visual_range: 50,
         text_atis: None,
-        logon_time: chrono::Utc::now(),
-        last_updated: chrono::Utc::now(),
+        logon_time: jiff::Timestamp::now(),
+        last_updated: jiff::Timestamp::now(),
     }
 }
 
@@ -62,8 +62,8 @@ fn test_atis(cid: u32, callsign: &str) -> Atis {
         visual_range: 0,
         atis_code: Some("A".to_owned()),
         text_atis: Some(vec!["LOWW INFO A".to_owned(), "RWY 29".to_owned()]),
-        logon_time: chrono::Utc::now(),
-        last_updated: chrono::Utc::now(),
+        logon_time: jiff::Timestamp::now(),
+        last_updated: jiff::Timestamp::now(),
     }
 }
 
@@ -99,7 +99,7 @@ fn test_prefile(cid: u32, callsign: &str) -> Prefile {
             revision_id: 1,
             assigned_transponder: "4521".to_owned(),
         },
-        last_updated: chrono::Utc::now(),
+        last_updated: jiff::Timestamp::now(),
     }
 }
 
@@ -638,7 +638,7 @@ async fn builder_seed_from_datafeed() {
     let feed = DataFeed {
         general: vatsim_api::types::datafeed::GeneralInfo {
             version: 3,
-            update_timestamp: chrono::Utc::now(),
+            update_timestamp: jiff::Timestamp::now(),
             connected_clients: 1,
             unique_users: 1,
         },
@@ -1334,4 +1334,29 @@ async fn datafeed_maps_facilities_without_an_id_onto_their_closest_equivalent() 
     assert_eq!(raw["controllers"][1]["facility"], 5); // Departure -> Approach
     assert_eq!(raw["controllers"][2]["facility"], 1); // Radio -> FlightServiceStation
     assert_eq!(raw["controllers"][3]["facility"], 0); // TrafficFlow -> Observer
+}
+
+#[test]
+fn seed_accepts_upstream_and_previously_written_timestamps() {
+    for (input, nanos) in [
+        ("2025-01-15T12:00:00Z", 0),
+        ("2025-01-15T12:00:00.1234567Z", 123_456_700),
+        ("2025-01-15T12:00:00.123456700Z", 123_456_700),
+        ("2025-01-15T12:00:00+00:00", 0),
+    ] {
+        let state: MockState = serde_json::from_value(serde_json::json!({
+            "prefiles": [{
+                "cid": 1_000_001,
+                "name": "Test Pilot",
+                "callsign": "AUA100",
+                "flight_plan": FlightPlan::default(),
+                "last_updated": input,
+            }]
+        }))
+        .unwrap();
+
+        let parsed = state.prefiles[0].last_updated;
+        assert_eq!(parsed.as_second(), 1_736_942_400, "{input}");
+        assert_eq!(parsed.subsec_nanosecond(), nanos, "{input}");
+    }
 }

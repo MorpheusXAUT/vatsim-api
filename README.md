@@ -163,7 +163,7 @@ The loaded state also becomes the snapshot that `POST /api/reset` restores.
 | Feature | Default | Description |
 | --- | --- | --- |
 | `serde` | yes | `Serialize`/`Deserialize` derives on all types |
-| `chrono` | yes | Timestamps are `chrono::DateTime<Utc>` rather than raw strings |
+| `jiff` | yes | Timestamps are `jiff::Timestamp` rather than raw strings |
 | `client` | no | The async HTTP client |
 | `mock` | no | The embeddable mock server |
 | `mock-bin` | no | The standalone `vatsim-mock` binary |
@@ -195,12 +195,12 @@ here:
 
 | Dependency | Where it is public | Feature |
 | --- | --- | --- |
-| `chrono` | timestamp fields on the data feed types, plus the `chrono` re-export | `chrono` |
+| `jiff` | timestamp fields on the data feed types, plus the `jiff` re-export | `jiff` |
 | `serde` | `Serialize`/`Deserialize` bounds on all types, and the mock's seed-file format | `serde` |
 | `tokio` | `SharedState`, returned by `MockServerHandle::state()` | `mock` |
 | `reqwest` | `ClientError::Http`, plus the `reqwest` re-export | `client` |
 
-`chrono` and `reqwest` are re-exported so consumers can depend on exactly the versions this crate
+`jiff` and `reqwest` are re-exported so consumers can depend on exactly the versions this crate
 was built against. `axum` is deliberately not public: the mock's router is crate-private, so the
 axum version stays an implementation detail.
 

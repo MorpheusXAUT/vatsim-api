@@ -6,7 +6,6 @@ rust-version = "1.85"
 license = "Apache-2.0 OR MIT"
 description = "Rust types, async client, and mock server for various VATSIM APIs."
 repository = "https://github.com/MorpheusXAUT/vatsim-api"
-homepage = "https://github.com/MorpheusXAUT/vatsim-api"
 documentation = "https://docs.rs/vatsim-api"
 keywords = ["vatsim", "flight-simulation", "aviation", "api", "mock"]
 categories = [

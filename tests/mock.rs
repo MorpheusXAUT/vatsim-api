@@ -1,5 +1,6 @@
 #![cfg(feature = "mock")]
 
+#[cfg(feature = "client")]
 use vatsim_api::CachePolicy;
 use vatsim_api::mock::MockServer;
 use vatsim_api::mock::state::MockState;

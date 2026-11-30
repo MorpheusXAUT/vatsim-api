@@ -256,6 +256,16 @@ jobs:
         if: steps.published.outputs.published == 'true'
         run: cargo public-api --all-features diff latest
 
+      # The version is only bumped in the release PR, so until then an
+      # intentional break has to be declared from its `!` commit subject.
       - name: Semver check
         if: steps.published.outputs.published == 'true'
-        run: cargo semver-checks check-release --all-features
+        run: |
+          set -euo pipefail
+          tag=$(git describe --tags --abbrev=0 --match 'v[0-9]*')
+          subjects=$(git log --format=%s "${tag}..HEAD")
+          args=()
+          if grep -qE '^[a-z]+(\(.+\))?!:' <<<"$subjects"; then
+            args=(--release-type major)
+          fi
+          cargo semver-checks check-release --all-features "${args[@]}"

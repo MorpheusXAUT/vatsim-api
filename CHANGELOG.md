@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0](https://github.com/MorpheusXAUT/vatsim-api/compare/v0.1.0...v0.2.0)
+
+### Breaking changes
+
+
+- [**breaking**] Replace chrono with jiff ([#62](https://github.com/MorpheusXAUT/vatsim-api/pull/62)) - ([443f8bc](https://github.com/MorpheusXAUT/vatsim-api/commit/443f8bc832bdc11091adcef87ff578049052b8b8))
+
+
 ## [0.1.0]
 
 ### Breaking changes

@@ -138,7 +138,7 @@ jobs:
           persist-credentials: false
 
       - name: Rust toolchain
-        run: rustup toolchain install stable --profile minimal --no-self-update
+        run: rustup toolchain install stable --profile minimal --no-self-update --component clippy
 
       - name: Cache cargo
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -150,6 +150,11 @@ jobs:
       # `jiff`, where the timestamp fields change type underneath the client.
       - name: Check feature powerset
         run: cargo hack check --locked --feature-powerset --depth 2
+
+      # All features hides test code that only compiles because another feature
+      # is on.
+      - name: Lint each feature, tests included
+        run: cargo hack --each-feature clippy --locked --all-targets -- -D warnings
 
   machete:
     name: unused dependencies

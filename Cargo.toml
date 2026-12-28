@@ -44,13 +44,14 @@ mock-bin = [
     "mock",
     "tracing",
     "dep:clap",
+    "dep:tracing",
     "dep:tracing-subscriber",
     "tokio/rt-multi-thread",
     "tokio/macros",
     "tokio/signal",
 ]
 serde = ["dep:serde", "jiff?/serde"]
-tracing = ["axum?/tracing", "tower-http?/trace", "dep:tracing"]
+tracing = ["axum?/tracing", "tower-http?/trace"]
 
 [[bin]]
 name = "vatsim-mock"

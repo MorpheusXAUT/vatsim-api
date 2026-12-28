@@ -68,14 +68,14 @@ pub enum ControllerRating {
     /// Enroute controller, `C1`, ID 5.
     EnrouteController,
     /// Controller 2, `C2`, ID 6.
-    #[deprecated(note = "not actively in use on VATSIM")]
+    #[deprecated(since = "0.1.0", note = "not actively in use on VATSIM")]
     Controller2,
     /// Senior controller, `C3`, ID 7.
     SeniorController,
     /// Instructor, `I1`, ID 8.
     Instructor,
     /// Instructor 2, `I2`, ID 9.
-    #[deprecated(note = "not actively in use on VATSIM")]
+    #[deprecated(since = "0.1.0", note = "not actively in use on VATSIM")]
     Instructor2,
     /// Senior instructor, `I3`, ID 10.
     SeniorInstructor,
